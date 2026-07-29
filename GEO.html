@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Определение местоположения</title>
+<style>
+    body{
+        font-family:Arial,sans-serif;
+        background:#111;
+        color:#fff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        margin:0;
+        text-align:center;
+    }
+    .box{
+        background:#1f1f1f;
+        padding:30px;
+        border-radius:15px;
+        max-width:400px;
+    }
+    button{
+        padding:12px 20px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Определить местоположение</h2>
+    <p>Нажмите кнопку ниже и разрешите доступ к геолокации.</p>
+    <button onclick="getLocation()">Определить</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function getLocation() {
+
+    if (!navigator.geolocation) {
+        document.getElementById("result").innerHTML =
+        "Ваш браузер не поддерживает геолокацию.";
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(success, error);
+
+    function success(position){
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        document.getElementById("result").innerHTML =
+        `
+        <b>Широта:</b> ${lat}<br>
+        <b>Долгота:</b> ${lon}<br><br>
+
+        <a href="https://maps.google.com/?q=${lat},${lon}" target="_blank">
+        Открыть на Google Картах
+        </a>
+        `;
+    }
+
+    function error(){
+        document.getElementById("result").innerHTML =
+        "Пользователь не разрешил доступ к геолокации.";
+    }
+
+}
+</script>
+
+</body>
+</html>
